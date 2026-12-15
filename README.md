@@ -10,7 +10,7 @@ The two parts share one Next.js codebase: a six-page historical website and a pr
 
 **[Live public archive](https://liminal-portfolio.vercel.app/)** · [Scheduling screenshots](#scheduling-and-recurring-shifts) · [Engineering](#engineering)
 
-**Scheduling and testing:** Coordinators can create recurring shifts, check availability, and assign volunteers. PostgreSQL integration tests cover cases such as two coordinators competing for the last spot and a volunteer being assigned to overlapping shifts. See the [integration suite](tests/integration/).
+**Scheduling and testing:** Coordinators can create recurring shifts, check availability, and assign volunteers. PostgreSQL integration tests cover cases such as [two coordinators competing for the last spot](https://github.com/christopheralagna/liminal-community-platform/blob/f1e6ce57be2e785a906f57976ca2a1c32ded99ff/tests/integration/assignments.test.ts#L293-L299) and a volunteer being assigned to overlapping shifts. See the [integration suite](tests/integration/).
 
 **Hosting:** Vercel · Neon PostgreSQL
 
