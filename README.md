@@ -8,7 +8,7 @@ The two parts share one Next.js codebase: a six-page historical website and a pr
 
 **Stack:** Next.js 16 · React 19 · TypeScript · Tailwind CSS · PostgreSQL 17 · Prisma 7 · Better Auth · Zod · Vitest
 
-**[Live Website](https://liminal-portfolio-67fzxorku-hello-joy-wolf.vercel.app/)** · [Administrative Platform](#administrative-platform) · [Engineering](#engineering)
+**[Live Website](https://liminal-portfolio.vercel.app/)** · [Administrative Platform](#administrative-platform) · [Engineering](#engineering)
 
 **Hosting:** Vercel · Neon PostgreSQL
 
