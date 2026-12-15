@@ -8,7 +8,9 @@ The two parts share one Next.js codebase: a six-page historical website and a pr
 
 **Stack:** Next.js 16 · React 19 · TypeScript · Tailwind CSS · PostgreSQL 17 · Prisma 7 · Better Auth · Zod · Vitest
 
-**[Live Website](https://liminal-portfolio-67fzxorku-hello-joy-wolf.vercel.app/)** · [Administrative Platform](#administrative-platform) · [Engineering](#engineering)
+**[Live public archive](https://liminal-portfolio.vercel.app/)** · [Scheduling screenshots](#scheduling-and-recurring-shifts) · [Engineering](#engineering)
+
+**Scheduling and testing:** Coordinators can create recurring shifts, check availability, and assign volunteers. PostgreSQL integration tests cover cases such as [two coordinators competing for the last spot](https://github.com/christopheralagna/liminal-community-platform/blob/f1e6ce57be2e785a906f57976ca2a1c32ded99ff/tests/integration/assignments.test.ts#L293-L299) and a volunteer being assigned to overlapping shifts. See the [integration suite](tests/integration/).
 
 **Hosting:** Vercel · Neon PostgreSQL
 
@@ -156,7 +158,7 @@ npm run start            # Serve the production build
 
 ## Status and limitations
 
-The public archive and administrative workflows described above are implemented. **Hosted deployment is not confirmed:** the latest execution record, dated November 16, 2026, reports infrastructure provisioning, migrations, restricted grants, and synthetic initialization complete, with private administrator bootstrap and the first application deployment still pending. See the [execution record](docs/phase-8-stage-d-execution.md); supplied screenshots do not establish deployment status.
+The [public historical archive](https://liminal-portfolio.vercel.app/) is live. The protected admin workflows are shown here with synthetic data; public access to the archive does not imply access to the admin app. The [November 16, 2026 execution record](docs/phase-8-stage-d-execution.md) documents the earlier infrastructure checkpoint, not the current site status.
 
 The prepared hosting architecture uses Vercel Hobby and Neon Free PostgreSQL, a bounded pooled runtime connection, separate guarded direct operator connections, and manual encrypted backups. Hosted HTTPS/authentication, ingress enforcement, recovery, and end-to-end mutation checks remain required. [Deployment procedures](docs/phase-8-deployment.md) and the [production runbook](docs/production-runbook.md) document these boundaries.
 
