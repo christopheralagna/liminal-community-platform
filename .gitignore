@@ -12,6 +12,10 @@
 build/
 dist/
 
+# Playwright output
+/test-results/
+/playwright-report/
+
 # Development
 Liminal - Development/
 
@@ -41,6 +45,9 @@ yarn-error.log*
 *.tar.gz
 *.jpg
 *.jpeg
+# Reviewed, web-sized site images are part of the application
+!/public/images/**/*.jpg
+!/public/images/**/*.jpeg
 website/
 
 # Historical raw references & archives containing private records

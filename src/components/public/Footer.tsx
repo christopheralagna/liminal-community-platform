@@ -24,7 +24,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-charcoal-800 text-peach-300 hover:bg-terracotta-700 hover:text-cream-50 text-xs font-medium transition-colors min-h-[44px]"
-                aria-label="Visit Liminal on Instagram"
+                aria-label="@liminal.flagstaff on Instagram"
               >
                 <Instagram className="w-4 h-4" />
                 <span>@liminal.flagstaff</span>

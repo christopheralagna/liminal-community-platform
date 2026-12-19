@@ -47,7 +47,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
     "category": "arts",
     "categoryLabel": "Community Arts",
     "description": "The flyer advertised exhibitions, free art supplies, and local DJs for a First Friday art party.",
-    "flyerSrc": "/images/archival/flyer-renegade.png"
+    "flyerSrc": "/images/archival/flyer-renegade.jpg"
   },
   {
     "id": "open-jazz-jam",

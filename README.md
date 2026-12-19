@@ -94,7 +94,7 @@ Zod validates mutation inputs; domain checks run again on the server. Unexpected
 
 Unit tests cover validation, time/calendar calculations, availability boundaries, environment safeguards, and diagnostic redaction. PostgreSQL integration tests exercise real queries, Better Auth sessions, constraints, rollback, stale requests, and competing transactions. Concurrency cases include two coordinators competing for the final spot, overlapping assignments, profile edits racing assignment creation, and capacity changes racing reactivation.
 
-The latest [recorded infrastructure validation](docs/phase-8-infrastructure.md) reports **52 unit tests and 140 PostgreSQL integration tests passing**, plus TypeScript, ESLint, and an isolated production build. These are recorded checkpoint results, not a claim of a fresh full-suite run for this README update. Browser verification and hosted checks have separate limits described below.
+The latest [recorded infrastructure validation](docs/phase-8-infrastructure.md) reports **52 unit tests and 140 PostgreSQL integration tests passing**, plus TypeScript, ESLint, and an isolated production build. These are recorded checkpoint results, not a claim of a fresh full-suite run for this README update. Playwright runs the production build at desktop and mobile sizes, checking that every image loads, pages do not overflow, the gallery and navigation work, and axe finds no WCAG A/AA violations it can detect. [GitHub Actions](.github/workflows/ci.yml) runs every check on pushes to `main` and on pull requests. Hosted checks have separate limits described below.
 
 ### Deployment & Infrastructure
 
@@ -151,14 +151,16 @@ npm run test:db          # Dedicated TEST_DATABASE_URL; applies committed test m
 npm run typecheck
 npm run lint
 npm run build
+npx playwright install chromium  # Once, before the first browser test run
+npm run test:e2e         # Browser tests against the production build; no database
 npm run start            # Serve the production build
 ```
 
 ## Status and limitations
 
-The public archive and administrative workflows described above are implemented. **Hosted deployment is not confirmed:** the latest execution record, dated November 16, 2026, reports infrastructure provisioning, migrations, restricted grants, and synthetic initialization complete, with private administrator bootstrap and the first application deployment still pending. See the [execution record](docs/phase-8-stage-d-execution.md); supplied screenshots do not establish deployment status.
+The public archive and administrative workflows described above are implemented, and the application is deployed at [liminal-portfolio.vercel.app](https://liminal-portfolio.vercel.app/) on Vercel Hobby and Neon Free PostgreSQL. The runtime uses a bounded pooled connection; guarded direct connections and manual encrypted backups are reserved for operators.
 
-The prepared hosting architecture uses Vercel Hobby and Neon Free PostgreSQL, a bounded pooled runtime connection, separate guarded direct operator connections, and manual encrypted backups. Hosted HTTPS/authentication, ingress enforcement, recovery, and end-to-end mutation checks remain required. [Deployment procedures](docs/phase-8-deployment.md) and the [production runbook](docs/production-runbook.md) document these boundaries.
+The public pages and sign-in page respond on the hosted site. End-to-end administrative changes, ingress rate limiting, and populated-backup recovery have not been verified there. [Deployment procedures](docs/phase-8-deployment.md) and the [production runbook](docs/production-runbook.md) document these boundaries; the [execution record](docs/phase-8-stage-d-execution.md) covers the database setup that preceded the first deployment.
 
 Known limitations:
 
@@ -166,7 +168,7 @@ Known limitations:
 - Recurrence is weekly and generated explicitly; availability evaluation supports Phoenix windows, with unsupported-zone information conservatively treated as unconfirmed when Phoenix coverage is insufficient.
 - Assignment history preserves relationships and creation/latest-change timestamps, not a full audit trail or the original scheduled interval after a shift is moved. Later volunteer deactivation or role removal does not automatically cancel existing assignments.
 - There is no expense ledger, event-management backend, volunteer self-service coverage workflow, completion workflow, or account-management/password-reset UI. Reserved permission names do not imply those features exist.
-- Automated service/rendering tests do not establish complete browser accessibility or responsive verification. Local login throttling is process-local; effective hosted ingress protection remains to be verified.
+- Browser tests cover the public site and sign-in page in Chromium at desktop and mobile sizes. Signed-in administrative screens are covered by service and rendering tests, not browser tests, and automated accessibility checks do not replace a manual review. Local login throttling is process-local; effective hosted ingress protection remains to be verified.
 
 ## Repository guide
 
@@ -180,6 +182,7 @@ src/server/            Auth, authorization, database, volunteer and scheduling s
 prisma/                Schema, committed migrations and synthetic seed
 scripts/               Guarded local provisioning and production operator tools
 tests/unit/            Pure logic, validation and configuration tests
+tests/e2e/             Browser and accessibility tests for the public site
 tests/integration/     PostgreSQL and authentication workflow tests
 public/                Fonts, branding, reviewed archive assets and supplied screenshots
 docs/                  Architecture, implementation evidence and operating guides

@@ -8,7 +8,8 @@ const nextConfig = {
   outputFileTracingRoot: fileURLToPath(new URL(".", import.meta.url)),
   transpilePackages: ["lucide-react"],
   images: {
-    unoptimized: true, // Allows serving local archive images cleanly without external loader issues
+    // Resize and re-encode local site images on request; refuse any other source.
+    localPatterns: [{ pathname: "/images/**", search: "" }],
   },
   async headers() {
     // Default to noindex on Vercel, including its Production environment.
