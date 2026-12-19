@@ -17,6 +17,7 @@
     "db:seed": "tsx prisma/seed.ts",
     "test": "vitest run",
     "test:db": "vitest run --config vitest.database.config.mts",
+    "test:e2e": "playwright test",
     "auth:schema": "auth generate --config scripts/auth-schema.config.mts --adapter prisma --dialect postgresql --output docs/generated/better-auth-1.7.18.prisma --yes",
     "postinstall": "prisma generate --config prisma.config.ts",
     "auth:provision-admin": "node --conditions=react-server --import tsx scripts/provision-admin.ts",
@@ -41,6 +42,8 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
     "@types/node": "24.19.2",
     "@types/pg": "8.23.1",
     "@types/react": "19.3.0",

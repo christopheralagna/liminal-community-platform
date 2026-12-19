@@ -26,7 +26,7 @@ export const ARCHIVAL_PHOTOS: ArchivalPhoto[] = [
     "category": "community",
     "categoryLabel": "Community",
     "description": "People gathered around a table at Liminal.",
-    "src": "/images/archival/community-table.png",
+    "src": "/images/archival/community-table.jpg",
     "aspect": "landscape",
     "room": "Main Lounge"
   },
@@ -196,7 +196,7 @@ export const ARCHIVAL_PHOTOS: ArchivalPhoto[] = [
     "category": "music",
     "categoryLabel": "Music & Culture",
     "description": "An archival poster advertising Wrecking Ball, a queer dance party.",
-    "src": "/images/archival/wrecking-ball.png",
+    "src": "/images/archival/wrecking-ball.jpg",
     "aspect": "portrait",
     "room": "Community Noticeboard"
   }

@@ -55,7 +55,7 @@ export default function HomePage() {
             <div className="lg:col-span-7">
               <div className="relative aspect-[4/3] w-full rounded-sm overflow-hidden bg-charcoal-900">
                 <Image
-                  src="/images/archival/NOAZ-book-fest.png"
+                  src="/images/archival/NOAZ-book-fest.jpg"
                   alt="People gathered at the Northern Arizona Book Festival at Liminal"
                   fill
                   priority

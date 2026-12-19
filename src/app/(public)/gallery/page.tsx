@@ -167,7 +167,7 @@ export default function GalleryPage() {
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div>
             <h3 className="text-2xl font-semibold">About the Space</h3>
-            <p className="text-cream-100 text-sm mt-1">
+            <p className="text-cream-50 text-sm mt-1">
               Read about the cafe, community rooms, and activities at Liminal.
             </p>
           </div>

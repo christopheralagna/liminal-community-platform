@@ -21,13 +21,13 @@ const RESOURCES: ResourceItem[] = [
   {
     id: "workspace",
     title: "Free workspace... and WIFI!",
-    imageSrc: "/images/archival/community-table.png",
+    imageSrc: "/images/archival/community-table.jpg",
     imageAlt: "Empty communal wooden table beside cafe seating",
   },
   {
     id: "events",
     title: "Free and donation-based community events",
-    imageSrc: "/images/archival/NOAZ-book-fest.png",
+    imageSrc: "/images/archival/NOAZ-book-fest.jpg",
     imageAlt: "People gathered at the Northern Arizona Book Festival at Liminal",
   },
   {

@@ -291,7 +291,10 @@ describe("real Better Auth / PostgreSQL authentication and authorization", () =>
     pageHeaders = authenticated((await login()).cookie);
     await expect(LoginPage()).rejects.toThrow("REDIRECT:/admin");
     expect(renderToStaticMarkup(await DashboardPage())).toContain(String((await getDashboard()).activeVolunteers));
-    expect(renderToStaticMarkup(await VolunteersPage({}))).toContain("Recorded volunteers");
+    // Own fixture: a fresh test database has no volunteers until another file seeds it.
+    const volunteer = await db.volunteerProfile.create({ data: { displayName: `Rendered ${prefix}` } });
+    try { expect(renderToStaticMarkup(await VolunteersPage({}))).toContain("Recorded volunteers"); }
+    finally { await db.volunteerProfile.delete({ where: { id: volunteer.id } }); }
     expect(renderToStaticMarkup(await SchedulingPage({}))).toContain("America/Phoenix");
     const empty = vi.spyOn(db.volunteerProfile, "findMany").mockResolvedValueOnce([]);
     try { expect(renderToStaticMarkup(await VolunteersPage({}))).toContain("No volunteers are recorded."); }
